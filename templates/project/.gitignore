@@ -1,0 +1,9 @@
+# Claude Code workflow
+.work/
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Secrets
+.env
+.env.*
+!.env.example

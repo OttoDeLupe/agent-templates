@@ -1,0 +1,14 @@
+#!/bin/sh
+# Runs before every commit.
+# 1. Gate 3: a feature's results.md can be committed only once its tracker is complete.
+# 2. The project's checks. Commits that only touch documents or the workflow's own files skip them.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+for results in $(git diff --cached --name-only --diff-filter=d | grep -E '^docs/features/[^/]+/results\.md$'); do
+  python3 scripts/check_tracker.py "$(dirname "$results")" --index || exit 1
+done
+
+if git diff --cached --name-only |
+  grep -qvE '^(docs/|\.claude/|\.githooks/|\.gitignore$|scripts/check\.sh$|scripts/check_tracker\.py$|[^/]+\.md$)'; then
+  exec ./scripts/check.sh
+fi

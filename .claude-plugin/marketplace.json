@@ -1,0 +1,10 @@
+{
+  "name": "agent-templates",
+  "description": "Reusable software team for Claude Code: a core team plus stack and domain packs",
+  "owner": { "name": "Agent templates owner" },
+  "plugins": [
+    { "name": "dev-team", "source": "./plugins/dev-team", "description": "Core team: requirements, architecture, UX, development, review, security, test and DevOps agents, with the feature workflow" },
+    { "name": "flutter", "source": "./plugins/flutter", "description": "Stack pack: Flutter/Dart guidance for UX, development, testing and CI" },
+    { "name": "expat-finance", "source": "./plugins/expat-finance", "description": "Domain pack: Portugal tax, US tax, retirement planning and investment advisors" }
+  ]
+}
